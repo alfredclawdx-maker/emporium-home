@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EMPORIUM Granite Design Studio - Create your perfect stone design">
+  <meta name="theme-color" content="#0a0a0a">
+  
+  <title>Granite Design Studio - EMPORIUM</title>
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles/studio.css">
+  <link rel="stylesheet" href="styles/emporium-theme.css">
+  
+  <style>
+    /* Loading Screen */
+    #loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .loading-content {
+      text-align: center;
+    }
+
+    .loading-logo {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #d4af37;
+      letter-spacing: 0.15em;
+      margin-bottom: 20px;
+      font-family: 'Noto Serif', serif;
+    }
+
+    .loading-bar {
+      width: 200px;
+      height: 3px;
+      background: #333333;
+      border-radius: 2px;
+      overflow: hidden;
+      margin: 20px auto;
+    }
+
+    .loading-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #c17a69, #d4af37);
+      width: 0%;
+      animation: loading 2s ease-in-out;
+    }
+
+    .loading-text {
+      color: #999999;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    @keyframes loading {
+      0% { width: 0%; }
+      50% { width: 70%; }
+      100% { width: 100%; }
+    }
+
+    /* Hide loading when ready */
+    #loading-screen.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loading-content">
+      <div class="loading-logo">EMPORIUM</div>
+      <div class="loading-text">Initializing Design Studio</div>
+      <div class="loading-bar">
+        <div class="loading-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="emporium-header" id="header" style="display: none;">
+    <div class="emporium-logo">
+      <div>
+        <div class="emporium-logo-text">EMPORIUM</div>
+        <div class="emporium-logo-subtitle">Design Studio</div>
+      </div>
+    </div>
+    <div class="emporium-nav-links">
+      <a href="#" id="back-link" class="emporium-back-button">← Back to EMPORIUM</a>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div id="studio-container">
+    <!-- Left Sidebar: Room & Material Selection -->
+    <div class="studio-sidebar">
+      <div id="room-section">
+        <h3 class="section-title">Select Room</h3>
+        <div id="room-selector"></div>
+      </div>
+
+      <div id="material-section">
+        <h3 class="section-title">Granite Collection</h3>
+        <div id="material-library"></div>
+      </div>
+
+      <div id="surface-panel"></div>
+    </div>
+
+    <!-- Center: 3D Scene -->
+    <div class="studio-main">
+      <!-- 3D Canvas will be inserted here -->
+    </div>
+
+    <!-- Right Sidebar: Placements & Controls -->
+    <div class="studio-right-panel">
+      <div id="placements-section">
+        <h3 class="section-title">Your Placements</h3>
+        <div id="placement-list"></div>
+      </div>
+
+      <div id="lighting-section">
+        <h3 class="section-title">Lighting</h3>
+        <div id="lighting-controls">
+          <button id="lighting-day" data-lighting="day" class="active" title="Daylight">☀️ Day</button>
+          <button id="lighting-night" data-lighting="night" title="Night">🌙 Night</button>
+        </div>
+      </div>
+
+      <div id="design-section">
+        <h3 class="section-title">Design Tools</h3>
+        <div id="design-controls">
+          <button id="save-design" class="action-btn" title="Save design">💾 Save</button>
+          <button id="load-design" class="action-btn" title="Load design">📂 Load</button>
+          <button id="export-design" class="action-btn" title="Export as PNG">📥 Export</button>
+          <button id="reset-design" class="action-btn cancel-btn" title="Reset all">🔄 Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Framework & Utilities -->
+  <script src="js/studio-core.js"></script>
+  <script src="js/three-utils.js"></script>
+  <script src="js/ui-controller.js"></script>
+
+  <!-- EMPORIUM Configuration -->
+  <script src="js/emporium-config.js"></script>
+
+  <!-- Application Initialization -->
+  <script>
+    /**
+     * EMPORIUM Granite Design Studio - Main Application
+     */
+    class EmpyriumApp {
+      constructor() {
+        this.studio = null;
+        this.ui = null;
+        this.three = null;
+        this.roomModel = null;
+        this.materialMeshes = {};
+      }
+
+      async initialize() {
+        try {
+          console.log('🎨 Initializing EMPORIUM Design Studio...');
+
+          // Initialize core framework
+          this.studio = new StudioCore(EMPORIUM_CONFIG);
+          console.log('✓ StudioCore initialized');
+
+          // Setup 3D scene
+          this.setupThreeJS();
+          console.log('✓ Three.js setup complete');
+
+          // Initialize UI
+          this.ui = new UIController(this.studio, EMPORIUM_CONFIG);
+          this.setupUIElements();
+          this.ui.init();
+          console.log('✓ UI initialized');
+
+          // Load initial room
+          this.switchRoom('kitchen');
+
+          // Setup event listeners
+          this.setupEventListeners();
+
+          // Start render loop
+          this.startRenderLoop();
+
+          // Hide loading screen
+          this.hideLoadingScreen();
+
+          console.log('✅ Studio ready!');
+        } catch (error) {
+          console.error('❌ Initialization error:', error);
+          alert('Failed to initialize design studio. Check console for details.');
+        }
+      }
+
+      setupThreeJS() {
+        const container = document.querySelector('.studio-main');
+        this.three = new ThreeJSSetup(container, EMPORIUM_CONFIG.scene);
+        this.three.initScene();
+        this.three.setupLighting();
+
+        // Register scene with core
+        this.studio.setSceneReference(this.three.scene, this.three.camera, this.three.renderer);
+      }
+
+      setupUIElements() {
+        this.ui.cacheElements(EMPORIUM_CONFIG.ui);
+      }
+
+      setupEventListeners() {
+        // Room change
+        this.studio.on('room:changed', (data) => {
+          this.switchRoom(data.roomId);
+        });
+
+        // Placement change
+        this.studio.on('placement:changed', (data) => {
+          this.updateMaterialPreview(data.surface, data.materialId);
+        });
+
+        // Lighting change
+        this.studio.on('lighting:changed', (data) => {
+          this.three.setLightingMode(data.mode);
+        });
+
+        // Window resize
+        window.addEventListener('resize', () => {
+          this.onWindowResize();
+        });
+
+        // Back button
+        document.getElementById('back-link').addEventListener('click', (e) => {
+          e.preventDefault();
+          if (confirm('Leave without saving?')) {
+            window.location.href = '/';
+          }
+        });
+      }
+
+      switchRoom(roomId) {
+        // Remove old model
+        if (this.roomModel) {
+          this.three.scene.remove(this.roomModel);
+        }
+
+        // Create new room
+        let room = this.three.scene.add(
+          this.createRoomModel(roomId)
+        );
+        this.roomModel = room;
+
+        // Update material previews
+        const placements = this.studio.getPlacements();
+        Object.entries(placements).forEach(([surface, materialId]) => {
+          if (materialId) {
+            this.updateMaterialPreview(surface, materialId);
+          }
+        });
+
+        console.log(`🏠 Switched to ${roomId}`);
+      }
+
+      createRoomModel(roomId) {
+        const models = {
+          kitchen: () => this.three.createKitchenRoom(),
+          bathroom: () => this.three.createBathroomRoom(),
+          dining: () => this.three.createDiningRoom(),
+          laundry: () => this.three.createLaundryRoom()
+        };
+
+        return (models[roomId] || models.kitchen)();
+      }
+
+      updateMaterialPreview(surface, materialId) {
+        const material = this.studio.getMaterial(materialId);
+        if (!material) return;
+
+        // Find the mesh for this surface
+        const meshName = {
+          countertops: 'counter',
+          backsplash: 'backsplash',
+          flooring: 'floor',
+          accentWall: 'floor'
+        }[surface];
+
+        const mesh = this.three.meshes[meshName];
+        if (mesh) {
+          // Create granite material
+          const graniteMat = this.three.createGraniteMaterial(material.textureUrl, {
+            finish: this.studio.getMaterialProperty(surface, 'finish'),
+            roughness: this.studio.getMaterialProperty(surface, 'finish') === 'honed' ? 0.7 : 0.2
+          });
+
+          mesh.material = graniteMat;
+          console.log(`🎨 Applied ${material.name} to ${surface}`);
+        }
+      }
+
+      startRenderLoop() {
+        this.three.startRenderLoop(() => {
+          // Animation frame callback
+          if (this.roomModel) {
+            // Subtle rotation animation
+            this.roomModel.rotation.y += 0.0001;
+          }
+        });
+      }
+
+      onWindowResize() {
+        // Let Three.js handle it
+        console.log('📐 Window resized');
+      }
+
+      hideLoadingScreen() {
+        const loadingScreen = document.getElementById('loading-screen');
+        const header = document.getElementById('header');
+        
+        setTimeout(() => {
+          loadingScreen.classList.add('hidden');
+          header.style.display = 'flex';
+        }, 500);
+      }
+    }
+
+    // Start application
+    document.addEventListener('DOMContentLoaded', () => {
+      const app = new EmpyriumApp();
+      app.initialize();
+      
+      // Make app available globally for debugging
+      window.studioApp = app;
+    });
+  </script>
+</body>
+</html>

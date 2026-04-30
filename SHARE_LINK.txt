@@ -1,0 +1,34 @@
+📧 EMPORIUM HOME - SHAREABLE LINK
+=================================
+
+Website: https://heroic-jalebi-7b0f84.netlify.app
+
+---
+
+📝 EMAIL TEMPLATE:
+==================
+
+Subject: Check Out Our New Granite Countertop Design Studio
+
+Hi [Name],
+
+We're excited to share our new interactive website where you can design custom granite countertops in 3D!
+
+Visit: https://heroic-jalebi-7b0f84.netlify.app
+
+✨ Features:
+- Interactive 3D configurator
+- Real-time granite color previews
+- Shopping cart
+- Easy checkout
+
+Let us know what you think!
+
+---
+
+ℹ️ LINK INFO:
+- Status: Live & Active
+- Type: Anonymous Netlify Deploy
+- Last Updated: 2026-04-29
+- Expires: Configurable (can be made permanent)
+

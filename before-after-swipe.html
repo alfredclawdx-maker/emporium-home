@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Before & After Transformations - EMPORIUM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-darker: #050505;
+            --text-light: #f5f5f5;
+            --text-muted: #c0c0c0;
+            --rose-gold: #d4af8e;
+            --rose-gold-light: #e1b382;
+            --electric-blue: #00d9ff;
+            --font-luxury: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            color: var(--rose-gold);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--rose-gold-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(212, 175, 142, 0.2);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-logo {
+            font-family: var(--font-luxury);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--rose-gold);
+            letter-spacing: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-menu a:hover {
+            color: var(--rose-gold);
+        }
+
+        .cart-icon {
+            background: var(--rose-gold);
+            color: var(--bg-dark);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .cart-icon:hover {
+            background: var(--rose-gold-light);
+            transform: translateY(-2px);
+        }
+
+        /* Page Layout */
+        main {
+            margin-top: 80px;
+            padding: 60px 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .page-header h1 {
+            font-family: var(--font-luxury);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--rose-gold);
+            opacity: 0;
+            animation: slideUp 0.8s ease-out forwards;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: slideUp 0.8s ease-out forwards;
+            animation-delay: 0.2s;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Swipe Cards Container */
+        .swipe-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 60px;
+            height: 500px;
+            perspective: 1000px;
+            touch-action: pan-y;
+        }
+
+        .card-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        .card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(212, 175, 142, 0.1) 0%, rgba(0, 217, 255, 0.05) 100%);
+            border: 1px solid rgba(212, 175, 142, 0.3);
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            pointer-events: none;
+            opacity: 0;
+            transform: translateX(100%) rotateY(30deg);
+        }
+
+        .card.active {
+            opacity: 1;
+            transform: translateX(0) rotateY(0);
+            pointer-events: auto;
+            z-index: 10;
+        }
+
+        .card.prev {
+            opacity: 0;
+            transform: translateX(-100%) rotateY(-30deg);
+            z-index: 5;
+        }
+
+        .card-image {
+            flex: 1;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-label {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--rose-gold);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 142, 0.5);
+        }
+
+        .card-content {
+            padding: 30px;
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0.5) 0%, rgba(10, 10, 10, 0.9) 100%);
+        }
+
+        .card-content h3 {
+            font-family: var(--font-luxury);
+            font-size: 1.8rem;
+            color: var(--rose-gold);
+            margin-bottom: 10px;
+        }
+
+        .card-content .location {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .card-content p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Controls */
+        .swipe-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .swipe-btn {
+            background: var(--rose-gold);
+            color: var(--bg-dark);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .swipe-btn:hover {
+            background: var(--rose-gold-light);
+            transform: scale(1.1);
+        }
+
+        .swipe-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Progress Indicator */
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(212, 175, 142, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--rose-gold), var(--electric-blue));
+            transition: width 0.6s ease;
+        }
+
+        /* Counter */
+        .card-counter {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .card-counter strong {
+            color: var(--rose-gold);
+            font-size: 1.1rem;
+        }
+
+        /* Swipe Indicator */
+        .swipe-hint {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 20px;
+            opacity: 0.7;
+        }
+
+        .swipe-hint.hidden {
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-darker);
+            border-top: 1px solid rgba(212, 175, 142, 0.2);
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .footer-tagline {
+            color: var(--rose-gold);
+            font-family: var(--font-luxury);
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .swipe-container {
+                height: 450px;
+            }
+
+            .card-content {
+                padding: 20px;
+            }
+
+            .card-content h3 {
+                font-size: 1.4rem;
+            }
+
+            .nav-menu {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .swipe-container {
+                height: 400px;
+                max-width: 100%;
+            }
+
+            .card-content {
+                padding: 15px;
+            }
+
+            .card-content h3 {
+                font-size: 1.2rem;
+            }
+
+            .card-content p {
+                font-size: 0.9rem;
+            }
+
+            .swipe-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .swipe-hint {
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-wrapper">
+            <div class="nav-logo">EMPORIUM</div>
+            <ul class="nav-menu">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="before-after-swipe.html">Transformations</a></li>
+                <li><a href="reviews-carousel.html">Reviews</a></li>
+                <li><a href="index.html#shop">Shop</a></li>
+            </ul>
+            <button class="cart-icon" onclick="toggleCart()">🛒 Cart</button>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>✨ Granite Transformations</h1>
+                <p>Swipe through stunning before & after transformations of luxury homes</p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <!-- Swipe Cards -->
+            <div class="swipe-container" id="swipeContainer">
+                <div class="card-wrapper">
+                    <div id="cardStack"></div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="swipe-controls">
+                <button class="swipe-btn" onclick="previousCard()">❮</button>
+                <div class="card-counter">
+                    <span id="currentCard">1</span> / <span id="totalCards">12</span>
+                </div>
+                <button class="swipe-btn" onclick="nextCard()">❯</button>
+            </div>
+
+            <div class="swipe-hint" id="swipeHint">👆 Swipe left/right on mobile to view before & after</div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Emporium. All rights reserved.</p>
+            <p class="footer-tagline">We craft spaces that inspire</p>
+        </div>
+    </footer>
+
+    <script>
+        const projects = [
+            {
+                id: 1,
+                type: 'before',
+                title: 'Black Granite Kitchen',
+                location: 'Toronto, ON',
+                description: 'Basic laminate countertop with dated cabinetry and poor lighting. Ready for a complete transformation.',
+                image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23888" width="400" height="300"/%3E%3Ctext x="200" y="150" font-size="20" fill="white" text-anchor="middle" dominant-baseline="middle"%3EBEFORE%3C/text%3E%3C/svg%3E'
+            },
+            {
+                id: 2,
+                type: 'after',
+                title: 'Black Granite Kitchen',
+                location: 'Toronto, ON',
+                description: 'Stunning polished absolute black granite with modern edge detail, sleek under-mount sink, and integrated lighting.',
+                image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23d4af8e" width="400" height="300"/%3E%3Ctext x="200" y="150" font-size="20" fill="%23050505" text-anchor="middle" dominant-baseline="middle"%3EAFTER%3C/text%3E%3C/svg%3E'
+            },
+            {
+                id: 3,
+                type: 'before',
+                title: 'Speckled Island Counter',
+                location: 'Vancouver, BC',
+                description: 'Open kitchen with basic counters and standard seating. Needs a premium upgrade for entertaining.',
+                image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23666" width="400" height="300"/%3E%3Ctext x="200" y="150" font-size="20" fill="white" text-anchor="middle" dominant-baseline="middle"%3EBEFORE%3C/text%3E%3C/svg%3E'
+            },
+            {
+                id: 4,
+                type: 'after',
+                title: 'Speckled Island Counter',
+                location: 'Vancouver, BC',
+                description: 'Full granite island with dramatic waterfall edge and coordinated perimeter counters. Perfect for entertaining!',
+                image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23c0c0c0" width="400" height="300"/%3E%3Ctext x="200" y="150" font-size="20" fill="%23050505" text-anchor="middle" dominant-baseline="middle"%3EAFTER%3C/text%3E%3C/svg%3E'
+            },
+            {
+                id: 5,
+                type: 'before',
+                title: 'Feature Wall Accent',
+                location: 'Montreal, QC',
+                description: 'Plain white drywall entryway with standard finishes. Lacks the wow factor for a luxury home.',
+                image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23999" width="400" height="300"/%3E%3Ctext x="200" y="150" font-size="20" fill="white" text-anchor="middle" dominant-baseline="middle"%3EBEFORE%3C/text%3E%3C/svg%3E'
+            },
+            {
+                id: 6,
+                type: 'after',
+                title: 'Feature Wall Accent',
+                location: 'Montreal, QC',
+                description: 'Full-height stacked granite wall creates dramatic statement. Professionally lit to highlight texture and luxury.',
+                image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23444" width="400" height="300"/%3E%3Ctext x="200" y="150" font-size="20" fill="%23d4af8e" text-anchor="middle" dominant-baseline="middle"%3EAFTER%3C/text%3E%3C/svg%3E'
+            },
+            {
+                id: 7,
+                type: 'before',
+                title: 'Bathroom Vanity Upgrade',
+                location: 'Calgary, AB',
+                description: 'Basic vanity with standard laminate top and dated fixtures. Master bathroom needs a spa-like refresh.',
+                image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23777" width="400" height="300"/%3E%3Ctext x="200" y="150" font-size="20" fill="white" text-anchor="middle" dominant-baseline="middle"%3EBEFORE%3C/text%3E%3C/svg%3E'
+            },
+            {
+                id: 8,
+                type: 'after',
+                title: 'Bathroom Vanity Upgrade',
+                location: 'Calgary, AB',
+                description: 'Honed granite vanity with dual sinks, integrated storage, and luxury faucets. Spa-like luxury bathroom!',
+                image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23b8956f" width="400" height="300"/%3E%3Ctext x="200" y="150" font-size="20" fill="%23050505" text-anchor="middle" dominant-baseline="middle"%3EAFTER%3C/text%3E%3C/svg%3E'
+            },
+            {
+                id: 9,
+                type: 'before',
+                title: 'Bar Counter Installation',
+                location: 'Toronto, ON',
+                description: 'Standard wood grain wet bar. Needs elegance and durability for an entertainment-focused space.',
+                image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23654321" width="400" height="300"/%3E%3Ctext x="200" y="150" font-size="20" fill="white" text-anchor="middle" dominant-baseline="middle"%3EBEFORE%3C/text%3E%3C/svg%3E'
+            },
+            {
+                id: 10,
+                type: 'after',
+                title: 'Bar Counter Installation',
+                location: 'Toronto, ON',
+                description: 'Custom granite countertop with prep sink, beverage cooler, and luxury seating. Perfect for entertaining!',
+                image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%238B7355" width="400" height="300"/%3E%3Ctext x="200" y="150" font-size="20" fill="%23d4af8e" text-anchor="middle" dominant-baseline="middle"%3EAFTER%3C/text%3E%3C/svg%3E'
+            },
+            {
+                id: 11,
+                type: 'before',
+                title: 'Modern Accent Wall',
+                location: 'Vancouver, BC',
+                description: 'Plain gray office wall with minimal visual impact. Needs a contemporary design statement.',
+                image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23555" width="400" height="300"/%3E%3Ctext x="200" y="150" font-size="20" fill="white" text-anchor="middle" dominant-baseline="middle"%3EBEFORE%3C/text%3E%3C/svg%3E'
+            },
+            {
+                id: 12,
+                type: 'after',
+                title: 'Modern Accent Wall',
+                location: 'Vancouver, BC',
+                description: 'Geometric contemporary granite accent wall. Minimalist, professional, and absolutely stunning!',
+                image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23333" width="400" height="300"/%3E%3Ctext x="200" y="150" font-size="20" fill="%23d4af8e" text-anchor="middle" dominant-baseline="middle"%3EAFTER%3C/text%3E%3C/svg%3E'
+            }
+        ];
+
+        let currentIndex = 0;
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragCurrentX = 0;
+
+        function initCards() {
+            const stack = document.getElementById('cardStack');
+            stack.innerHTML = '';
+
+            projects.forEach((project, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                if (index === 0) card.classList.add('active');
+                if (index === projects.length - 1) card.classList.add('prev');
+
+                const label = project.type === 'before' ? 'BEFORE' : 'AFTER';
+                const labelColor = project.type === 'before' ? '#999' : 'var(--rose-gold)';
+
+                card.innerHTML = `
+                    <div class="card-image">
+                        <img src="${project.image}" alt="${project.title}">
+                        <div class="card-label" style="color: ${labelColor};">${label}</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>${project.title}</h3>
+                        <div class="location">📍 ${project.location}</div>
+                        <p>${project.description}</p>
+                    </div>
+                `;
+
+                stack.appendChild(card);
+            });
+
+            document.getElementById('totalCards').textContent = projects.length;
+            updateProgress();
+            attachSwipeListeners();
+        }
+
+        function updateProgress() {
+            const progress = ((currentIndex + 1) / projects.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('currentCard').textContent = currentIndex + 1;
+        }
+
+        function nextCard() {
+            currentIndex = (currentIndex + 1) % projects.length;
+            updateCards();
+        }
+
+        function previousCard() {
+            currentIndex = (currentIndex - 1 + projects.length) % projects.length;
+            updateCards();
+        }
+
+        function updateCards() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.classList.remove('active', 'prev');
+
+                if (index === currentIndex) {
+                    card.classList.add('active');
+                } else if (index === (currentIndex - 1 + projects.length) % projects.length) {
+                    card.classList.add('prev');
+                }
+            });
+
+            updateProgress();
+        }
+
+        function attachSwipeListeners() {
+            const container = document.getElementById('swipeContainer');
+
+            container.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                dragStartX = e.touches[0].clientX;
+            }, false);
+
+            container.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                dragCurrentX = e.touches[0].clientX;
+            }, false);
+
+            container.addEventListener('touchend', (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+
+                const diff = dragStartX - dragCurrentX;
+                const threshold = 50;
+
+                if (diff > threshold) {
+                    nextCard();
+                } else if (diff < -threshold) {
+                    previousCard();
+                }
+            }, false);
+
+            // Mouse swipe for desktop
+            container.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                dragStartX = e.clientX;
+            }, false);
+
+            container.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                dragCurrentX = e.clientX;
+            }, false);
+
+            container.addEventListener('mouseup', (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+
+                const diff = dragStartX - dragCurrentX;
+                const threshold = 50;
+
+                if (diff > threshold) {
+                    nextCard();
+                } else if (diff < -threshold) {
+                    previousCard();
+                }
+            }, false);
+
+            container.addEventListener('mouseleave', () => {
+                isDragging = false;
+            }, false);
+        }
+
+        function toggleCart() {
+            alert('Cart functionality would be implemented here');
+        }
+
+        window.addEventListener('load', initCards);
+    </script>
+</body>
+</html>

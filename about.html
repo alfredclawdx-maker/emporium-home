@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About EMPORIUM - Premium Granite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+        * { font-family: 'Noto Serif', serif !important; margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-darker: #050505;
+            --text-light: #ffffff;
+            --text-muted: #b0b0b0;
+            --electric-blue: #00d9ff;
+        }
+
+        html, body {
+            width: 100%;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        a { color: #ffffff; text-decoration: none; }
+        a:hover { color: #ffffff; }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .nav-logo {
+            font-family: 'Noto Serif', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-menu a {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #ffffff;
+        }
+
+        .cart-icon {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid #ffffff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Noto Serif', serif;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .cart-icon:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 100px 40px 80px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(0,217,255,0.05) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        main {
+            padding: 80px 40px;
+        }
+
+        .about-section {
+            margin-bottom: 100px;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .about-section:nth-child(1) { animation-delay: 0.1s; }
+        .about-section:nth-child(2) { animation-delay: 0.2s; }
+        .about-section:nth-child(3) { animation-delay: 0.3s; }
+        .about-section:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .section-icon {
+            font-size: 4rem;
+            min-width: 100px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .section-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-text {
+            line-height: 1.8;
+        }
+
+        .section-text p {
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .section-image {
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(0,217,255,0.05) 100%);
+            padding: 60px 40px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            margin-top: 100px;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 14px 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Noto Serif', serif;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 0.85rem;
+        }
+
+        .cta-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(5, 5, 5, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem 40px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu { gap: 1rem; }
+            .nav-wrapper { padding: 0 20px; }
+            
+            main, .hero { padding: 40px 20px; }
+            
+            .hero h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.8rem; }
+            
+            .section-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-section { margin-bottom: 50px; }
+        }
+
+        @media (max-width: 480px) {
+            .nav-menu { display: none; }
+            .nav-logo { font-size: 1.1rem; }
+            
+            main, .hero { padding: 20px; }
+            
+            .hero h1 { font-size: 1.8rem; }
+            .section-title { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-wrapper">
+            <div class="nav-logo">EMPORIUM</div>
+            <ul class="nav-menu">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#shop">✨ Products</a></li>
+            </ul>
+            <button class="cart-icon" onclick="toggleCart()">🛒 Cart</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Our Story</h1>
+            <p>Discover the legacy behind EMPORIUM, where stone craftsmanship meets innovation and passion</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Our History -->
+            <section class="about-section">
+                <div class="section-title">Our History</div>
+                <div class="section-content">
+                    <div class="section-text">
+                        <p>Emporium is dedicated to interior design with a long legacy in stone craftsmanship. Since 2008, our essence has always been family-oriented, driven by teamwork, collaboration, and mutual trust.</p>
+                        <p>Today, we stand as a leading company in Canada, recognized for our commitment to transforming interior spaces into expressions of style and elegance. Our mission is simple: to elevate the aesthetics of your world through masterful design and unrivaled quality.</p>
+                        <p>Every project we undertake reflects our dedication to excellence and our passion for creating spaces that inspire.</p>
+                    </div>
+                    <div class="section-image" style="background: url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80') center/cover; background-size: cover; color: transparent;"></div>
+                </div>
+            </section>
+
+            <!-- Our Factory -->
+            <section class="about-section">
+                <div class="section-title">Our Factory</div>
+                <div class="section-content">
+                    <div class="section-image" style="background: url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80') center/cover; background-size: cover; color: transparent;"></div>
+                    <div class="section-text">
+                        <p>Our factory is the heart of EMPORIUM. Equipped with advanced technology and modern machinery, we transform raw materials into unique creations that blend innovation with tradition.</p>
+                        <p>Each stage of production is carefully supervised by our team of skilled professionals, ensuring that every detail meets the highest standards of quality. From material selection to final finishing touches, we maintain meticulous control over the entire process.</p>
+                        <p>This commitment to excellence guarantees that every piece we create combines precision, durability, and aesthetic value.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- We Are Manufacturers -->
+            <section class="about-section">
+                <div class="section-title">We Are Manufacturers</div>
+                <div class="section-content">
+                    <div class="section-text">
+                        <p>We don't just source stone—we manufacture it. This means we're directly involved in every step of the process, from material selection to the final finishing touches. By producing our own work, we maintain complete control over quality and authenticity.</p>
+                        <p>Our role as manufacturers allows us to be flexible and adapt to the specific needs of each client. Every piece reflects the dedication, experience, and passion of our team, who work with the conviction that true excellence comes from craftsmanship guided by innovation.</p>
+                        <p>We don't just create products; we create masterpieces that stand the test of time.</p>
+                    </div>
+                    <div class="section-image" style="background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80') center/cover; background-size: cover; color: transparent;"></div>
+                </div>
+            </section>
+
+            <!-- Our Installation Team -->
+            <section class="about-section">
+                <div class="section-title">Our Installation Team</div>
+                <div class="section-content">
+                    <div class="section-image" style="background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=80') center/cover; background-size: cover; color: transparent;"></div>
+                    <div class="section-text">
+                        <p>Our installation team is one of our greatest strengths, composed of highly skilled professionals who bring precision, care, and expertise to every project.</p>
+                        <p>With years of experience in stone installation, our team ensures that each piece is perfectly fitted, achieving both functionality and aesthetic harmony. Their commitment to excellence guarantees that the quality achieved in our factory is reflected in every final installation.</p>
+                        <p>From careful planning to meticulous execution, our installers transform your vision into reality with uncompromising attention to detail.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="cta-section">
+                <h2>Ready to Transform Your Space?</h2>
+                <p>Connect with our team to discuss your project and discover what EMPORIUM can create for you</p>
+                <button class="cta-button" onclick="window.location.href='index.html#consultation'">Request Consultation</button>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Emporium. All rights reserved.</p>
+        <p class="footer-tagline">We craft spaces that inspire</p>
+    </footer>
+
+    <script>
+        function toggleCart() {
+            alert('Cart functionality would be implemented here');
+        }
+    </script>
+</body>
+</html>

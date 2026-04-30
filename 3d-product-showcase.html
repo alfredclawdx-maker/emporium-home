@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Product Showcase - EMPORIUM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+        :root {
+            --primary-dark: #1a1a1a;
+            --secondary-dark: #2d2d2d;
+            --accent-gold: #d4af8e;
+            --accent-blue: #00d9ff;
+            --text-light: #ffffff;
+            --text-muted: #b0b0b0;
+            --bg-gradient: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: var(--bg-gradient);
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 142, 0.2);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Main Container */
+        main {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .showcase-container {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        /* 3D Carousel */
+        .carousel-wrapper {
+            perspective: 1200px;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel {
+            position: relative;
+            width: 400px;
+            height: 500px;
+            transform-style: preserve-3d;
+            animation: rotateCarousel 20s infinite linear;
+            transition: animation-play-state 0.3s ease;
+        }
+
+        .carousel.paused {
+            animation-play-state: paused;
+        }
+
+        @keyframes rotateCarousel {
+            from {
+                transform: rotateY(0deg);
+            }
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+
+        .carousel-item {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(212, 175, 142, 0.3);
+            background: rgba(45, 45, 45, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .carousel-item:nth-child(1) {
+            transform: rotateY(0deg) translateZ(300px);
+        }
+
+        .carousel-item:nth-child(2) {
+            transform: rotateY(120deg) translateZ(300px);
+        }
+
+        .carousel-item:nth-child(3) {
+            transform: rotateY(240deg) translateZ(300px);
+        }
+
+        .carousel-item.active {
+            transform: rotateY(0deg) translateZ(350px) scale(1.05);
+            box-shadow: 0 30px 80px rgba(212, 175, 142, 0.4), 0 0 60px rgba(0, 217, 255, 0.3);
+            border-color: var(--accent-gold);
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .product-label {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 142, 0.3);
+            z-index: 10;
+        }
+
+        .product-label h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 5px;
+        }
+
+        .product-label p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Product Info Section */
+        .product-info {
+            padding: 2rem;
+            background: rgba(45, 45, 45, 0.4);
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 142, 0.3);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .product-info h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            letter-spacing: 1px;
+        }
+
+        .product-info h1 .highlight {
+            color: var(--accent-gold);
+        }
+
+        .product-description {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            min-height: 60px;
+        }
+
+        .product-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .detail-item {
+            padding: 1rem;
+            background: rgba(212, 175, 142, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 142, 0.2);
+        }
+
+        .detail-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 1.3rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .price {
+            font-size: 2rem;
+            color: var(--accent-blue);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 50px;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #e1b382 100%);
+            color: var(--primary-dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 10px 30px rgba(212, 175, 142, 0.3);
+            margin-right: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(212, 175, 142, 0.5);
+        }
+
+        .secondary-button {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--accent-gold);
+            border: 2px solid var(--accent-gold);
+            box-shadow: none;
+        }
+
+        .secondary-button:hover {
+            background: rgba(212, 175, 142, 0.1);
+            box-shadow: 0 10px 30px rgba(212, 175, 142, 0.3);
+        }
+
+        /* Rotation Controls */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .control-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(212, 175, 142, 0.2);
+            border: 2px solid rgba(212, 175, 142, 0.5);
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:hover {
+            background: rgba(212, 175, 142, 0.3);
+            border-color: var(--accent-gold);
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(26, 26, 26, 0.95);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 142, 0.2);
+            color: var(--text-muted);
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .showcase-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .carousel-wrapper {
+                height: 500px;
+            }
+
+            .carousel {
+                width: 300px;
+                height: 400px;
+            }
+
+            .carousel-item:nth-child(1) {
+                transform: rotateY(0deg) translateZ(220px);
+            }
+
+            .carousel-item:nth-child(2) {
+                transform: rotateY(120deg) translateZ(220px);
+            }
+
+            .carousel-item:nth-child(3) {
+                transform: rotateY(240deg) translateZ(220px);
+            }
+
+            .product-info h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1rem;
+                margin-top: 100px;
+            }
+
+            .showcase-container {
+                gap: 1.5rem;
+            }
+
+            .carousel-wrapper {
+                height: 400px;
+            }
+
+            .carousel {
+                width: 250px;
+                height: 350px;
+            }
+
+            .carousel-item:nth-child(1) {
+                transform: rotateY(0deg) translateZ(180px);
+            }
+
+            .carousel-item:nth-child(2) {
+                transform: rotateY(120deg) translateZ(180px);
+            }
+
+            .carousel-item:nth-child(3) {
+                transform: rotateY(240deg) translateZ(180px);
+            }
+
+            .product-info {
+                padding: 1.5rem;
+            }
+
+            .product-info h1 {
+                font-size: 2rem;
+            }
+
+            .product-details {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-button {
+                width: 100%;
+                padding: 12px 20px;
+            }
+
+            header {
+                padding: 1rem;
+            }
+
+            nav a {
+                margin-left: 1rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 0.8rem;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            nav a {
+                display: none;
+            }
+
+            .carousel-wrapper {
+                height: 350px;
+            }
+
+            .carousel {
+                width: 220px;
+                height: 300px;
+            }
+
+            .product-info h1 {
+                font-size: 1.8rem;
+            }
+
+            .price {
+                font-size: 1.5rem;
+            }
+
+            .product-details {
+                gap: 0.5rem;
+            }
+
+            .detail-item {
+                padding: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">EMPORIUM</div>
+            <nav>
+                <a href="#showcase">Showcase</a>
+                <a href="#products">Products</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Showcase -->
+    <main id="showcase">
+        <div class="showcase-container">
+            <!-- 3D Carousel -->
+            <div class="carousel-wrapper" id="carouselWrapper">
+                <div class="carousel" id="carousel">
+                    <div class="carousel-item active">
+                        <img src="images/product1.png" alt="Product 1">
+                        <div class="product-label">
+                            <h3>Premium Granite Sink</h3>
+                            <p>Natural Stone Basin</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="images/product2.png" alt="Product 2">
+                        <div class="product-label">
+                            <h3>Black Granite Counter</h3>
+                            <p>Polished Finish</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="images/product3.png" alt="Product 3">
+                        <div class="product-label">
+                            <h3>Speckled Granite Tile</h3>
+                            <p>Waterfall Edge</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="product-info">
+                <h1>Premium <span class="highlight">Granite</span></h1>
+                <p class="product-description" id="productDescription">
+                    Experience luxury craftsmanship with our premium granite sink basin. Perfectly polished for elegance and durability.
+                </p>
+
+                <div class="product-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Material</div>
+                        <div class="detail-value" id="detailMaterial">Natural Stone</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Finish</div>
+                        <div class="detail-value" id="detailFinish">Polished</div>
+                    </div>
+                </div>
+
+                <div class="price" id="productPrice">$4,999</div>
+
+                <button class="cta-button" onclick="addToCart()">Add to Cart</button>
+                <button class="cta-button secondary-button" onclick="viewDetails()">View Details</button>
+
+                <div class="controls">
+                    <button class="control-btn" onclick="rotateLeft()" title="Rotate Left">‹</button>
+                    <button class="control-btn" onclick="toggleAutoRotate()" title="Toggle Pause" id="toggleBtn">⏸</button>
+                    <button class="control-btn" onclick="rotateRight()" title="Rotate Right">›</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 EMPORIUM. Premium Granite & Stone Design</p>
+        <p>Crafting luxury spaces since 2008</p>
+    </footer>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                name: 'Premium Granite Sink',
+                description: 'Experience luxury craftsmanship with our premium granite sink basin. Perfectly polished for elegance and durability.',
+                material: 'Natural Stone',
+                finish: 'Polished',
+                price: '$4,999'
+            },
+            {
+                name: 'Black Granite Counter',
+                description: 'Absolute black granite with modern edge detail. Stunning centerpiece for any kitchen or bathroom design.',
+                material: 'Natural Granite',
+                finish: 'Polished',
+                price: '$6,499'
+            },
+            {
+                name: 'Speckled Granite Tile',
+                description: 'White and gray speckled granite with dramatic waterfall edge. Premium quality stone for luxurious interiors.',
+                material: 'Natural Granite',
+                finish: 'Honed',
+                price: '$5,799'
+            }
+        ];
+
+        // DOM Elements
+        const carousel = document.getElementById('carousel');
+        const carouselWrapper = document.getElementById('carouselWrapper');
+        const items = document.querySelectorAll('.carousel-item');
+        const productName = document.querySelector('.product-info h1');
+        const productDescription = document.getElementById('productDescription');
+        const detailMaterial = document.getElementById('detailMaterial');
+        const detailFinish = document.getElementById('detailFinish');
+        const productPrice = document.getElementById('productPrice');
+        const toggleBtn = document.getElementById('toggleBtn');
+
+        // State
+        let currentIndex = 0;
+        let isAutoRotating = true;
+        let autoRotateInterval;
+
+        // Initialize
+        function init() {
+            startAutoRotate();
+            carouselWrapper.addEventListener('mouseenter', pauseAutoRotate);
+            carouselWrapper.addEventListener('mouseleave', resumeAutoRotate);
+            updateProductInfo();
+        }
+
+        // Update Product Info
+        function updateProductInfo() {
+            const product = products[currentIndex];
+            productDescription.textContent = product.description;
+            detailMaterial.textContent = product.material;
+            detailFinish.textContent = product.finish;
+            productPrice.textContent = product.price;
+
+            // Update active item
+            items.forEach((item, index) => {
+                item.classList.remove('active');
+                if (index === currentIndex) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        // Auto Rotate
+        function startAutoRotate() {
+            if (autoRotateInterval) clearInterval(autoRotateInterval);
+            autoRotateInterval = setInterval(() => {
+                currentIndex = (currentIndex + 1) % products.length;
+                updateCarousel();
+                updateProductInfo();
+            }, 5000);
+        }
+
+        function pauseAutoRotate() {
+            if (isAutoRotating) {
+                carousel.classList.add('paused');
+                clearInterval(autoRotateInterval);
+            }
+        }
+
+        function resumeAutoRotate() {
+            if (isAutoRotating) {
+                carousel.classList.remove('paused');
+                startAutoRotate();
+            }
+        }
+
+        function toggleAutoRotate() {
+            isAutoRotating = !isAutoRotating;
+            toggleBtn.textContent = isAutoRotating ? '⏸' : '▶';
+
+            if (isAutoRotating) {
+                carousel.classList.remove('paused');
+                startAutoRotate();
+            } else {
+                pauseAutoRotate();
+            }
+        }
+
+        // Manual Rotation
+        function rotateLeft() {
+            currentIndex = (currentIndex - 1 + products.length) % products.length;
+            updateCarousel();
+            updateProductInfo();
+            resetAutoRotate();
+        }
+
+        function rotateRight() {
+            currentIndex = (currentIndex + 1) % products.length;
+            updateCarousel();
+            updateProductInfo();
+            resetAutoRotate();
+        }
+
+        function updateCarousel() {
+            const angle = -currentIndex * 120;
+            carousel.style.transform = `rotateY(${angle}deg)`;
+        }
+
+        function resetAutoRotate() {
+            if (isAutoRotating) {
+                clearInterval(autoRotateInterval);
+                startAutoRotate();
+            }
+        }
+
+        // CTA Functions
+        function addToCart() {
+            const product = products[currentIndex];
+            alert(`Added "${product.name}" to cart!\n\nPrice: ${product.price}`);
+        }
+
+        function viewDetails() {
+            const product = products[currentIndex];
+            alert(`${product.name}\n\nMaterial: ${product.material}\nFinish: ${product.finish}\nPrice: ${product.price}`);
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') rotateLeft();
+            if (e.key === 'ArrowRight') rotateRight();
+            if (e.key === ' ') toggleAutoRotate();
+        });
+
+        // Start
+        init();
+    </script>
+</body>
+</html>

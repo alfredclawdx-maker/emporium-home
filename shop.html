@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop — EMPORIUM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Noto Serif', serif !important; margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html, body {
+            width: 100%; height: 100%;
+            background: #0a0a0a;
+            color: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        body.product-viewer-active { overflow: hidden; }
+
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(212, 175, 142, 0.2);
+        }
+
+        .nav-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #d4af8e;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-menu a {
+            font-size: 0.9rem;
+            color: #f5f5f5;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #e1b382;
+        }
+
+        .cart-icon {
+            background: rgba(212, 175, 142, 0.15);
+            color: #e1b382;
+            border: 1px solid #d4af8e;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .cart-icon:hover {
+            background: rgba(212, 175, 142, 0.25);
+        }
+
+        /* Main Shop Container */
+        .shop-container {
+            max-width: 1400px;
+            margin: 80px auto 0;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            min-height: 100vh;
+        }
+
+        /* Left Sidebar - Collection & Filters */
+        .collection-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .collection-header h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            color: #d4af8e;
+        }
+
+        .collection-header p {
+            font-size: 0.9rem;
+            color: #c0c0c0;
+            line-height: 1.6;
+            letter-spacing: 1px;
+        }
+
+        /* Filter Section */
+        .filters {
+            border-top: 1px solid rgba(212, 175, 142, 0.2);
+            padding-top: 30px;
+        }
+
+        .filter-group {
+            margin-bottom: 30px;
+        }
+
+        .filter-group h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #e1b382;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .filter-option input {
+            cursor: pointer;
+            accent-color: #d4af8e;
+        }
+
+        .filter-option label {
+            font-size: 0.85rem;
+            color: #c0c0c0;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .filter-option:hover label {
+            color: #d4af8e;
+        }
+
+        /* Right Side - Product Grid & Viewer */
+        .product-section {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 142, 0.2);
+            padding-bottom: 20px;
+        }
+
+        .view-toggle label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #c0c0c0;
+        }
+
+        .view-btn {
+            padding: 8px 16px;
+            border: 1px solid rgba(212, 175, 142, 0.3);
+            background: rgba(10, 10, 10, 0.6);
+            color: #f5f5f5;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+            border-radius: 4px;
+        }
+
+        .view-btn.active {
+            background: rgba(212, 175, 142, 0.2);
+            border-color: #d4af8e;
+            color: #d4af8e;
+        }
+
+        .view-btn:hover {
+            border-color: rgba(212, 175, 142, 0.6);
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 100%;
+            overflow: hidden;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(212, 175, 142, 0.1) 0%, rgba(0, 217, 255, 0.05) 100%);
+            border: 1px solid rgba(212, 175, 142, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .product-image-wrapper:hover {
+            border-color: #d4af8e;
+            box-shadow: 0 0 20px rgba(212, 175, 142, 0.2);
+        }
+
+        .product-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .view-3d-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 217, 255, 0.2);
+            color: #00d9ff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 2;
+        }
+
+        .product-image-wrapper:hover .view-3d-badge {
+            opacity: 1;
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: #f5f5f5;
+        }
+
+        .product-description {
+            font-size: 0.8rem;
+            color: #c0c0c0;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: #d4af8e;
+            margin-top: 10px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-add-cart, .btn-view-3d {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid rgba(212, 175, 142, 0.3);
+            background: rgba(10, 10, 10, 0.6);
+            color: #f5f5f5;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border-radius: 4px;
+        }
+
+        .btn-view-3d {
+            color: #00d9ff;
+            border-color: rgba(0, 217, 255, 0.3);
+        }
+
+        .btn-view-3d:hover {
+            background: rgba(0, 217, 255, 0.15);
+            border-color: #00d9ff;
+        }
+
+        .btn-add-cart:hover {
+            background: rgba(212, 175, 142, 0.2);
+            border-color: #d4af8e;
+            color: #d4af8e;
+        }
+
+        /* 3D Product Viewer Modal */
+        .product-viewer {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: #060709;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .product-viewer.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        #stars {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+        }
+
+        #vignette {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(4,5,8,0.6) 70%, rgba(4,5,8,0.96) 100%);
+            transition: background 0.8s ease;
+        }
+
+        #stage {
+            position: fixed;
+            inset: 0;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #product-wrap {
+            position: relative;
+            width: min(88vw, 160vh);
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        #product-img {
+            width: 100%;
+            display: block;
+            filter: drop-shadow(0 40px 80px rgba(0,0,0,0.9));
+            pointer-events: none;
+            opacity: 1;
+            transition: opacity 0.6s ease;
+        }
+
+        #glow {
+            position: absolute;
+            bottom: 12%; left: 20%; right: 20%;
+            height: 8px;
+            background: radial-gradient(ellipse, rgba(120,140,180,0.25) 0%, transparent 70%);
+            filter: blur(8px);
+            pointer-events: none;
+        }
+
+        #top-left, #top-right {
+            position: fixed;
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: opacity 1s ease, transform 1s ease;
+            pointer-events: none;
+        }
+
+        #top-left { top: 40px; left: 44px; }
+        #top-left.show { opacity: 1; transform: translateY(0); }
+        #top-right { top: 40px; right: 44px; text-align: right; }
+        #top-right.show { opacity: 1; transform: translateY(0); }
+
+        #product-name {
+            font-size: 30px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.88);
+            line-height: 1;
+        }
+
+        #product-sub {
+            font-weight: 200;
+            font-size: 8px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.25);
+            margin-top: 8px;
+        }
+
+        #price-label {
+            font-weight: 200;
+            font-size: 8px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.2);
+            margin-bottom: 6px;
+        }
+
+        #price-value {
+            font-weight: 200;
+            font-size: 34px;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.85);
+        }
+
+        #bottom {
+            position: fixed;
+            bottom: 100px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 1s ease 0.3s;
+            pointer-events: none;
+        }
+
+        #bottom.show { opacity: 1; }
+        #bottom p {
+            font-weight: 200;
+            font-size: 8.5px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.15);
+        }
+
+        .close-viewer {
+            position: fixed;
+            bottom: 40px;
+            left: 44px;
+            z-index: 11;
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 1s ease, transform 1s ease, color 0.3s ease;
+            pointer-events: auto;
+            cursor: pointer;
+        }
+
+        .close-viewer:hover { color: rgba(255,255,255,0.9); }
+        .close-viewer.show { opacity: 1; transform: translateY(0); }
+
+        #boot {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            background: #060709;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.7s ease;
+        }
+
+        #boot.out { opacity: 0; pointer-events: none; }
+
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-top-color: rgba(255,255,255,0.5);
+            animation: spin 0.85s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .shop-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .shop-container {
+                margin-top: 70px;
+                padding: 20px;
+            }
+
+            .collection-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .products-grid {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-wrapper">
+            <div class="nav-logo">EMPORIUM</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">← Back Home</a></li>
+            </ul>
+            <button class="cart-icon" onclick="alert('Cart feature coming soon')">🛒 Cart</button>
+        </div>
+    </nav>
+
+    <!-- Main Shop Container -->
+    <div class="shop-container">
+        <!-- Left Sidebar -->
+        <aside class="collection-sidebar">
+            <div class="collection-header">
+                <h1>Our Collection</h1>
+                <p>Handpicked granite selections, each piece a unique expression of natural stone artistry and craftsmanship.</p>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <h3>Stone Type</h3>
+                    <div class="filter-option">
+                        <input type="checkbox" id="granite" checked>
+                        <label for="granite">Granite</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="marble">
+                        <label for="marble">Marble</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="quartz">
+                        <label for="quartz">Quartz</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Price Range</h3>
+                    <div class="filter-option">
+                        <input type="checkbox" id="price-500" checked>
+                        <label for="price-500">Under $500</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="price-1000">
+                        <label for="price-1000">$500 - $1000</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="price-1000plus">
+                        <label for="price-1000plus">$1000+</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Finish</h3>
+                    <div class="filter-option">
+                        <input type="checkbox" id="polished" checked>
+                        <label for="polished">Polished</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="honed">
+                        <label for="honed">Honed</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="flamed">
+                        <label for="flamed">Flamed</label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Side - Products -->
+        <section class="product-section">
+            <div class="view-toggle">
+                <label>VIEW MODE:</label>
+                <button class="view-btn active" onclick="setViewMode('grid')">GRID</button>
+                <button class="view-btn" onclick="setViewMode('list')">LIST</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be inserted here by JavaScript -->
+            </div>
+        </section>
+    </div>
+
+    <!-- 3D Product Viewer -->
+    <div class="product-viewer" id="productViewer">
+        <canvas id="stars"></canvas>
+        <div id="vignette"></div>
+        <div id="boot"><div class="spinner"></div></div>
+        
+        <div id="stage">
+            <div id="product-wrap">
+                <img id="product-img" alt="Product" />
+                <div id="glow"></div>
+            </div>
+        </div>
+
+        <a href="#" class="close-viewer" id="closeViewer" onclick="closeProductViewer()">← CLOSE VIEWER</a>
+
+        <div id="top-left">
+            <div id="product-name">Product</div>
+            <div id="product-sub">Premium Stone</div>
+        </div>
+
+        <div id="top-right">
+            <div id="price-label">Starting From</div>
+            <div id="price-value">$500</div>
+        </div>
+
+        <div id="bottom">
+            <p>Move cursor to explore · Premium stone products</p>
+        </div>
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: 'Granite Sink',
+                description: 'Premium natural stone sink basin',
+                price: 500,
+                image: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22%3E%3Crect fill=%224a6b8a%22 width=%22400%22 height=%22400%22/%3E%3Ccircle cx=%22200%22 cy=%22200%22 r=%22100%22 fill=%225a7b9a%22 opacity=%220.8%22/%3E%3C/svg%3E',
+                type: 'granite',
+                finish: 'polished',
+                priceRange: '500'
+            },
+            {
+                id: 2,
+                name: 'Black Granite Countertop',
+                description: 'Elegant black granite with polished finish',
+                price: 650,
+                image: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22%3E%3Crect fill=%221a1a1a%22 width=%22400%22 height=%22400%22/%3E%3Ccircle cx=%22200%22 cy=%22200%22 r=%22100%22 fill=%232a2a2a%22 opacity=%220.8%22/%3E%3C/svg%3E',
+                type: 'granite',
+                finish: 'polished',
+                priceRange: '500'
+            },
+            {
+                id: 3,
+                name: 'Speckled Granite Island',
+                description: 'Luxurious speckled granite with honed finish',
+                price: 725,
+                image: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22%3E%3Crect fill=%228b7355%22 width=%22400%22 height=%22400%22/%3E%3Ccircle cx=%22200%22 cy=%22200%22 r=%22100%22 fill=%229b8365%22 opacity=%220.8%22/%3E%3C/svg%3E',
+                type: 'granite',
+                finish: 'honed',
+                priceRange: '500'
+            },
+            {
+                id: 4,
+                name: 'Premium Marble Slab',
+                description: 'Italian marble with flamed finish',
+                price: 950,
+                image: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22%3E%3Crect fill=%22e8e8e8%22 width=%22400%22 height=%22400%22/%3E%3Ccircle cx=%22200%22 cy=%22200%22 r=%22100%22 fill=%22d0d0d0%22 opacity=%220.8%22/%3E%3C/svg%3E',
+                type: 'marble',
+                finish: 'flamed',
+                priceRange: '1000'
+            }
+        ];
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card" style="animation-delay: ${products.indexOf(product) * 0.1}s">
+                    <div class="product-image-wrapper" onclick="openProductViewer(${product.id})">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                        <div class="view-3d-badge">VIEW 3D</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">$${product.price.toLocaleString()}</div>
+                        <div class="product-actions">
+                            <button class="btn-add-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+                            <button class="btn-view-3d" onclick="openProductViewer(${product.id})">View 3D</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3D Viewer Functions
+        let currentProductId = null;
+
+        function openProductViewer(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            currentProductId = productId;
+            document.body.classList.add('product-viewer-active');
+            document.getElementById('productViewer').classList.add('active');
+
+            // Update product info
+            document.getElementById('product-name').textContent = product.name;
+            document.getElementById('product-sub').textContent = 'Premium Stone Product';
+            document.getElementById('price-value').textContent = `$${product.price}`;
+            document.getElementById('product-img').src = product.image;
+
+            // Initialize viewer
+            initProductViewer();
+        }
+
+        function closeProductViewer() {
+            document.body.classList.remove('product-viewer-active');
+            document.getElementById('productViewer').classList.remove('active');
+            currentProductId = null;
+        }
+
+        function initProductViewer() {
+            // Stars background
+            const cv = document.getElementById('stars');
+            if (cv.width === 0) {
+                cv.width = window.innerWidth;
+                cv.height = window.innerHeight;
+                const ctx = cv.getContext('2d');
+                ctx.fillStyle = '#060709';
+                ctx.fillRect(0, 0, cv.width, cv.height);
+                for (let i = 0; i < 280; i++) {
+                    const x = Math.random() * cv.width;
+                    const y = Math.random() * cv.height;
+                    const r = Math.random() * 0.9 + 0.1;
+                    const a = Math.random() * 0.5 + 0.1;
+                    ctx.fillStyle = `rgba(255,255,255,${a})`;
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // Boot sequence
+            const img = document.getElementById('product-img');
+            img.onload = () => {
+                document.getElementById('boot').classList.add('out');
+                setTimeout(() => {
+                    document.getElementById('closeViewer').classList.add('show');
+                    document.getElementById('top-left').classList.add('show');
+                    document.getElementById('top-right').classList.add('show');
+                    document.getElementById('bottom').classList.add('show');
+                }, 300);
+            };
+
+            // 3D parallax
+            const wrap = document.getElementById('product-wrap');
+            let targetX = 0, targetY = 0, currentX = 0, currentY = 0, floatT = 0;
+
+            document.addEventListener('mousemove', (e) => {
+                const mx = (e.clientX / innerWidth - 0.5);
+                const my = (e.clientY / innerHeight - 0.5);
+                targetX = mx * 18;
+                targetY = my * -10;
+            });
+
+            document.addEventListener('mouseleave', () => {
+                targetX = 0;
+                targetY = 0;
+            });
+
+            function animate(ts) {
+                if (!document.getElementById('productViewer').classList.contains('active')) return;
+                
+                requestAnimationFrame(animate);
+                floatT = ts * 0.0005;
+                currentX += (targetX - currentX) * 0.06;
+                currentY += (targetY - currentY) * 0.06;
+                const floatY = Math.sin(floatT) * 6;
+                wrap.style.transform = `perspective(1200px) rotateY(${currentX}deg) rotateX(${currentY}deg) translateY(${floatY}px)`;
+            }
+            requestAnimationFrame(animate);
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            alert(`Added "${product.name}" to cart!`);
+        }
+
+        function setViewMode(mode) {
+            document.querySelectorAll('.view-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            // Grid vs List view can be implemented here
+        }
+
+        // Initial render
+        renderProducts();
+    </script>
+
+</body>
+</html>

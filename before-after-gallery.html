@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Before & After Gallery - EMPORIUM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-darker: #050505;
+            --text-light: #f5f5f5;
+            --text-muted: #c0c0c0;
+            --rose-gold: #d4af8e;
+            --rose-gold-light: #e1b382;
+            --electric-blue: #00d9ff;
+            --font-luxury: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            color: var(--rose-gold);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--rose-gold-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(212, 175, 142, 0.2);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-logo {
+            font-family: var(--font-luxury);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--rose-gold);
+            letter-spacing: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-menu a:hover {
+            color: var(--rose-gold);
+        }
+
+        .cart-icon {
+            background: var(--rose-gold);
+            color: var(--bg-dark);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .cart-icon:hover {
+            background: var(--rose-gold-light);
+            transform: translateY(-2px);
+        }
+
+        /* Page Layout */
+        main {
+            margin-top: 80px;
+            padding: 60px 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .page-header h1 {
+            font-family: var(--font-luxury);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--rose-gold);
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        /* Before/After Comparison */
+        .comparison-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .comparison-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 75%; /* 4:3 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            background: linear-gradient(135deg, rgba(212, 175, 142, 0.1) 0%, rgba(0, 217, 255, 0.05) 100%);
+            border: 1px solid rgba(212, 175, 142, 0.3);
+            margin-bottom: 25px;
+            cursor: pointer;
+            opacity: 0;
+            animation: slideUp 0.8s ease-out forwards;
+        }
+
+        .comparison-item:nth-child(1) .comparison-wrapper { animation-delay: 0.1s; }
+        .comparison-item:nth-child(2) .comparison-wrapper { animation-delay: 0.2s; }
+        .comparison-item:nth-child(3) .comparison-wrapper { animation-delay: 0.3s; }
+        .comparison-item:nth-child(4) .comparison-wrapper { animation-delay: 0.4s; }
+        .comparison-item:nth-child(5) .comparison-wrapper { animation-delay: 0.5s; }
+        .comparison-item:nth-child(6) .comparison-wrapper { animation-delay: 0.6s; }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .comparison-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .comparison-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Before Image */
+        .before-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 5;
+        }
+
+        .before-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* After Image */
+        .after-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+        }
+
+        .after-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Slider Handle */
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: var(--rose-gold);
+            z-index: 10;
+            cursor: ew-resize;
+            box-shadow: 0 0 20px rgba(212, 175, 142, 0.8);
+            transition: box-shadow 0.3s;
+        }
+
+        .slider-handle::before,
+        .slider-handle::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--rose-gold);
+            box-shadow: 0 0 15px rgba(212, 175, 142, 0.6);
+        }
+
+        .slider-handle::before {
+            right: 100%;
+            margin-right: 15px;
+            background: var(--rose-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--bg-dark);
+            font-weight: 700;
+        }
+
+        .slider-handle::after {
+            left: 100%;
+            margin-left: 15px;
+            background: var(--rose-gold);
+        }
+
+        .comparison-wrapper:hover .slider-handle {
+            box-shadow: 0 0 30px rgba(212, 175, 142, 1);
+        }
+
+        /* Labels */
+        .before-label,
+        .after-label {
+            position: absolute;
+            top: 20px;
+            padding: 8px 16px;
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--rose-gold);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 142, 0.5);
+            z-index: 15;
+        }
+
+        .before-label {
+            left: 20px;
+            color: #999;
+        }
+
+        .after-label {
+            right: 20px;
+            color: var(--rose-gold);
+        }
+
+        /* Project Info */
+        .project-info {
+            padding: 25px 0;
+        }
+
+        .project-info h3 {
+            font-family: var(--font-luxury);
+            font-size: 1.5rem;
+            color: var(--rose-gold);
+            margin-bottom: 8px;
+        }
+
+        .project-info .location {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .project-info p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-darker);
+            border-top: 1px solid rgba(212, 175, 142, 0.2);
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .footer-tagline {
+            color: var(--rose-gold);
+            font-family: var(--font-luxury);
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        /* Hint Text */
+        .hint-text {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 40px;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .nav-menu {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .project-info h3 {
+                font-size: 1.3rem;
+            }
+
+            .comparison-wrapper {
+                padding-bottom: 75%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .page-header p {
+                font-size: 0.95rem;
+            }
+
+            .gallery-grid {
+                gap: 30px;
+            }
+
+            .project-info h3 {
+                font-size: 1.2rem;
+            }
+
+            .project-info p {
+                font-size: 0.9rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .before-label,
+            .after-label {
+                font-size: 0.75rem;
+                padding: 6px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-wrapper">
+            <div class="nav-logo">EMPORIUM</div>
+            <ul class="nav-menu">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="before-after-gallery.html">Transformations</a></li>
+                <li><a href="reviews-carousel.html">Reviews</a></li>
+                <li><a href="index.html#shop">Shop</a></li>
+            </ul>
+            <button class="cart-icon" onclick="toggleCart()">🛒 Cart</button>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>✨ Before & After Transformations</h1>
+                <p>Discover the stunning results of our premium granite installations</p>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Emporium. All rights reserved.</p>
+            <p class="footer-tagline">We craft spaces that inspire</p>
+        </div>
+    </footer>
+
+    <script>
+        const projects = [
+            {
+                id: 1,
+                title: 'Black Granite Kitchen',
+                location: 'Toronto, ON',
+                beforeDesc: 'Basic laminate countertop with dated cabinetry',
+                afterDesc: 'Polished absolute black granite with modern edge detail',
+                beforeImg: 'images/before 1.png',
+                afterImg: 'images/after 1.png'
+            },
+            {
+                id: 2,
+                title: 'Speckled Island Counter',
+                location: 'Vancouver, BC',
+                beforeDesc: 'Standard kitchen edge with basic materials',
+                afterDesc: 'White/gray speckled granite with dramatic waterfall edge',
+                beforeImg: 'images/before 2.png',
+                afterImg: 'images/after 2.png'
+            },
+            {
+                id: 3,
+                title: 'Feature Wall Accent',
+                location: 'Montreal, QC',
+                beforeDesc: 'Plain white drywall entryway',
+                afterDesc: 'Full-height stacked granite accent wall',
+                beforeImg: 'images/before 3.png',
+                afterImg: 'images/after 3.png'
+            }
+        ];
+
+        function initGallery() {
+            const gallery = document.getElementById('galleryGrid');
+            gallery.innerHTML = '';
+
+            projects.forEach(project => {
+                const item = document.createElement('div');
+                item.className = 'comparison-item';
+                
+                // Create SVG placeholders for before/after images
+                const beforeSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect fill="%23888" width="400" height="300"/><text x="200" y="150" font-size="24" fill="white" text-anchor="middle" dominant-baseline="middle">BEFORE</text></svg>`;
+                const afterSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect fill="%23d4af8e" width="400" height="300"/><text x="200" y="150" font-size="24" fill="%23050505" text-anchor="middle" dominant-baseline="middle">AFTER</text></svg>`;
+
+                item.innerHTML = `
+                    <div class="comparison-wrapper">
+                        <div class="after-image">
+                            <img src="${project.afterImg}" alt="After">
+                        </div>
+                        <div class="before-image">
+                            <img src="${project.beforeImg}" alt="Before">
+                            <div class="slider-handle"></div>
+                        </div>
+                        <div class="before-label">BEFORE</div>
+                        <div class="after-label">AFTER</div>
+                    </div>
+                    <div class="project-info">
+                        <h3>${project.title}</h3>
+                        <div class="location">📍 ${project.location}</div>
+                        <p><strong>Before:</strong> ${project.beforeDesc}</p>
+                        <p style="margin-top: 10px;"><strong>After:</strong> ${project.afterDesc}</p>
+                    </div>
+                `;
+
+                gallery.appendChild(item);
+            });
+
+            // Initialize sliders
+            initSliders();
+        }
+
+        function initSliders() {
+            const comparisons = document.querySelectorAll('.comparison-wrapper');
+
+            comparisons.forEach(comparison => {
+                const beforeImage = comparison.querySelector('.before-image');
+                const slider = comparison.querySelector('.slider-handle');
+                let isSliding = false;
+
+                function updateSliderPosition(e) {
+                    if (!isSliding) return;
+
+                    const rect = comparison.getBoundingClientRect();
+                    let x = e.clientX - rect.left;
+
+                    // For touch events
+                    if (e.touches) {
+                        x = e.touches[0].clientX - rect.left;
+                    }
+
+                    // Constrain x to the comparison width
+                    x = Math.max(0, Math.min(x, rect.width));
+
+                    const percentage = (x / rect.width) * 100;
+                    beforeImage.style.width = percentage + '%';
+                    slider.style.left = percentage + '%';
+                }
+
+                // Mouse events
+                comparison.addEventListener('mousedown', () => {
+                    isSliding = true;
+                });
+
+                document.addEventListener('mousemove', updateSliderPosition);
+
+                document.addEventListener('mouseup', () => {
+                    isSliding = false;
+                });
+
+                // Touch events
+                comparison.addEventListener('touchstart', () => {
+                    isSliding = true;
+                });
+
+                document.addEventListener('touchmove', updateSliderPosition);
+
+                document.addEventListener('touchend', () => {
+                    isSliding = false;
+                });
+
+                // Click anywhere to drag
+                comparison.addEventListener('click', (e) => {
+                    const rect = comparison.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const percentage = (x / rect.width) * 100;
+                    beforeImage.style.width = percentage + '%';
+                    slider.style.left = percentage + '%';
+                });
+            });
+        }
+
+        function toggleCart() {
+            alert('Cart functionality would be implemented here');
+        }
+
+        window.addEventListener('load', initGallery);
+    </script>
+</body>
+</html>

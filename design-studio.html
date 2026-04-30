@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Granite Design Studio - EMPORIUM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-darker: #050505;
+            --text-light: #f5f5f5;
+            --text-muted: #c0c0c0;
+            --rose-gold: #d4af8e;
+            --rose-gold-light: #e1b382;
+            --electric-blue: #00d9ff;
+            --font-luxury: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            overflow: hidden;
+        }
+
+        /* Login Modal */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-modal {
+            background: linear-gradient(135deg, rgba(212, 175, 142, 0.1) 0%, rgba(0, 217, 255, 0.05) 100%);
+            border: 1px solid rgba(212, 175, 142, 0.3);
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(212, 175, 142, 0.2);
+        }
+
+        .login-modal h1 {
+            font-family: var(--font-luxury);
+            font-size: 2.5rem;
+            color: var(--rose-gold);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .login-modal p {
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .login-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(212, 175, 142, 0.2);
+        }
+
+        .login-tab-btn {
+            flex: 1;
+            padding: 15px 20px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+        }
+
+        .login-tab-btn.active {
+            color: var(--rose-gold);
+            border-bottom-color: var(--rose-gold);
+        }
+
+        .login-tab-content {
+            display: none;
+        }
+
+        .login-tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 142, 0.2);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-family: var(--font-body);
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--rose-gold);
+            box-shadow: 0 0 15px rgba(212, 175, 142, 0.3);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, var(--rose-gold), var(--rose-gold-light));
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 142, 0.4);
+        }
+
+        /* Studio Container */
+        .studio-container {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            flex-direction: row;
+        }
+
+        .studio-container.active {
+            display: flex;
+        }
+
+        /* Canvas Area */
+        .canvas-area {
+            flex: 1;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .granite-preview {
+            width: 600px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(212, 175, 142, 0.1) 0%, rgba(0, 217, 255, 0.02) 100%);
+            border: 3px solid var(--rose-gold);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 100px rgba(212, 175, 142, 0.3), inset 0 0 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            perspective: 1200px;
+        }
+
+        .granite-model {
+            width: 500px;
+            height: 300px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #3a3a3a 100%);
+            border-radius: 15px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), inset 0 1px 20px rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--rose-gold);
+            font-weight: 700;
+            transform: rotateX(15deg) rotateZ(5deg);
+            transition: all 0.3s ease;
+            cursor: grab;
+            position: relative;
+        }
+
+        .granite-model:hover {
+            transform: rotateX(10deg) rotateZ(3deg) translateY(-10px);
+            box-shadow: 0 40px 100px rgba(212, 175, 142, 0.4), inset 0 1px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .granite-specs {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border: 1px solid rgba(212, 175, 142, 0.2);
+        }
+
+        /* Control Panel */
+        .control-panel {
+            width: 380px;
+            background: linear-gradient(180deg, var(--bg-darker) 0%, #0a0a1a 100%);
+            border-left: 2px solid rgba(212, 175, 142, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            box-shadow: inset -20px 0 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .panel-header {
+            padding: 30px 20px;
+            border-bottom: 1px solid rgba(212, 175, 142, 0.2);
+            background: linear-gradient(180deg, rgba(212, 175, 142, 0.05) 0%, transparent 100%);
+        }
+
+        .panel-header h2 {
+            font-family: var(--font-luxury);
+            font-size: 1.8rem;
+            color: var(--rose-gold);
+            margin-bottom: 10px;
+        }
+
+        .panel-header p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .user-info {
+            padding: 15px;
+            background: rgba(0, 217, 255, 0.08);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .user-email {
+            color: var(--electric-blue);
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .logout-btn {
+            background: rgba(212, 175, 142, 0.2);
+            color: var(--rose-gold);
+            border: 1px solid var(--rose-gold);
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background: var(--rose-gold);
+            color: var(--bg-dark);
+        }
+
+        /* Configuration Sections */
+        .config-section {
+            padding: 20px;
+            border-bottom: 1px solid rgba(212, 175, 142, 0.15);
+        }
+
+        .config-section h3 {
+            color: var(--rose-gold);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .option-btn {
+            padding: 12px;
+            background: rgba(212, 175, 142, 0.08);
+            border: 2px solid rgba(212, 175, 142, 0.2);
+            border-radius: 8px;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .option-btn:hover {
+            border-color: var(--rose-gold);
+            background: rgba(212, 175, 142, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .option-btn.active {
+            background: linear-gradient(90deg, var(--rose-gold), var(--rose-gold-light));
+            color: var(--bg-dark);
+            border-color: var(--rose-gold);
+            box-shadow: 0 0 20px rgba(212, 175, 142, 0.4);
+        }
+
+        /* Color Swatches */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .color-swatch {
+            width: 100%;
+            aspect-ratio: 1;
+            border: 2px solid rgba(212, 175, 142, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .color-swatch:hover {
+            border-color: var(--rose-gold);
+            transform: scale(1.05);
+        }
+
+        .color-swatch.active {
+            border-color: var(--electric-blue);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.6);
+        }
+
+        /* Slider Controls */
+        .slider-control {
+            margin-bottom: 15px;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+        }
+
+        .slider-label-name {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .slider-label-value {
+            color: var(--rose-gold);
+            font-weight: 700;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, var(--rose-gold) 0%, var(--electric-blue) 100%);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--rose-gold);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(212, 175, 142, 0.6);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--rose-gold);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 0 10px rgba(212, 175, 142, 0.6);
+        }
+
+        /* Action Buttons */
+        .action-section {
+            padding: 20px;
+            margin-top: auto;
+            border-top: 1px solid rgba(212, 175, 142, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .get-quote-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(90deg, var(--electric-blue), #00b8d4);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .get-quote-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0, 217, 255, 0.4);
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 12px;
+            background: rgba(212, 175, 142, 0.1);
+            color: var(--rose-gold);
+            border: 1px solid rgba(212, 175, 142, 0.3);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: rgba(212, 175, 142, 0.2);
+            border-color: var(--rose-gold);
+        }
+
+        /* Scrollbar */
+        .control-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .control-panel::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .control-panel::-webkit-scrollbar-thumb {
+            background: var(--rose-gold);
+            border-radius: 3px;
+        }
+
+        .control-panel::-webkit-scrollbar-thumb:hover {
+            background: var(--rose-gold-light);
+        }
+
+        @media (max-width: 768px) {
+            .studio-container {
+                flex-direction: column;
+            }
+
+            .canvas-area {
+                height: 60%;
+            }
+
+            .control-panel {
+                width: 100%;
+                height: 40%;
+                border-left: none;
+                border-top: 2px solid rgba(212, 175, 142, 0.2);
+            }
+
+            .granite-preview {
+                width: 90%;
+                height: 300px;
+            }
+
+            .granite-model {
+                width: 90%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Design Studio -->
+    <div class="studio-container" id="studioContainer" style="display: flex;">
+        <!-- Canvas Area -->
+        <div class="canvas-area">
+            <div class="granite-preview">
+                <div class="granite-model" id="graniteModel">💎</div>
+                <div class="granite-specs" id="graniteSpecs">
+                    <div>Stone: <strong id="stoneDisplay">Black Granite</strong></div>
+                    <div>Finish: <strong id="finishDisplay">Polished</strong></div>
+                    <div>Edge: <strong id="edgeDisplay">Straight</strong></div>
+                    <div>Thickness: <strong id="thicknessDisplay">25mm</strong></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="panel-header">
+                <h2>CONFIGURE</h2>
+                <p>Customize your granite countertop</p>
+                <div class="user-info">
+                    <div class="user-email">Demo Mode - Free Access</div>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 8px;">Get your custom quote below</p>
+                </div>
+            </div>
+
+            <!-- Stone Type -->
+            <div class="config-section">
+                <h3>Stone Type</h3>
+                <div class="option-grid">
+                    <button class="option-btn active" onclick="selectStone('Black Granite', this)">Black</button>
+                    <button class="option-btn" onclick="selectStone('Gray Granite', this)">Gray</button>
+                    <button class="option-btn" onclick="selectStone('Brown Granite', this)">Brown</button>
+                    <button class="option-btn" onclick="selectStone('Speckled', this)">Speckled</button>
+                </div>
+            </div>
+
+            <!-- Finish -->
+            <div class="config-section">
+                <h3>Finish</h3>
+                <div class="option-grid">
+                    <button class="option-btn active" onclick="selectFinish('Polished', this)">Polished</button>
+                    <button class="option-btn" onclick="selectFinish('Honed', this)">Honed</button>
+                    <button class="option-btn" onclick="selectFinish('Leather', this)">Leather</button>
+                    <button class="option-btn" onclick="selectFinish('Flamed', this)">Flamed</button>
+                </div>
+            </div>
+
+            <!-- Edge Type -->
+            <div class="config-section">
+                <h3>Edge Profile</h3>
+                <div class="option-grid">
+                    <button class="option-btn active" onclick="selectEdge('Straight', this)">Straight</button>
+                    <button class="option-btn" onclick="selectEdge('Beveled', this)">Beveled</button>
+                    <button class="option-btn" onclick="selectEdge('Rounded', this)">Rounded</button>
+                    <button class="option-btn" onclick="selectEdge('Waterfall', this)">Waterfall</button>
+                </div>
+            </div>
+
+            <!-- Thickness -->
+            <div class="config-section">
+                <h3>Thickness</h3>
+                <div class="slider-control">
+                    <div class="slider-label">
+                        <span class="slider-label-name">Size (mm)</span>
+                        <span class="slider-label-value" id="thicknessValue">25mm</span>
+                    </div>
+                    <input type="range" min="20" max="50" value="25" onchange="updateThickness(this.value)">
+                </div>
+            </div>
+
+            <!-- Colors -->
+            <div class="config-section">
+                <h3>Color Variations</h3>
+                <div class="color-grid">
+                    <div class="color-swatch active" style="background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);" onclick="selectColor(this)"></div>
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #2a2a2a 0%, #3a3a3a 100%);" onclick="selectColor(this)"></div>
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #3a2a2a 0%, #4a3a3a 100%);" onclick="selectColor(this)"></div>
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #2a3a2a 0%, #3a4a3a 100%);" onclick="selectColor(this)"></div>
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #2a2a3a 0%, #3a3a4a 100%);" onclick="selectColor(this)"></div>
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #3a2a2a 0%, #4a2a2a 100%);" onclick="selectColor(this)"></div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="action-section">
+                <button class="get-quote-btn" onclick="getQuote()">GET QUOTE</button>
+                <button class="reset-btn" onclick="resetDesign()">RESET DESIGN</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let config = {
+            stone: 'Black Granite',
+            finish: 'Polished',
+            edge: 'Straight',
+            thickness: 25
+        };
+
+        function switchLoginTab(tab) {
+            document.querySelectorAll('.login-tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.login-tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tab).classList.add('active');
+            document.querySelector(`[onclick="switchLoginTab('${tab}')"]`).classList.add('active');
+        }
+
+        function handleSignIn(e) {
+            e.preventDefault();
+            const email = document.getElementById('signinEmail').value;
+            const password = document.getElementById('signinPassword').value;
+            if (email && password) {
+                currentUser = email;
+                enterStudio(email);
+            }
+        }
+
+        function handleSignUp(e) {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirm = document.getElementById('signupConfirm').value;
+
+            if (email && password && password === confirm) {
+                currentUser = email;
+                console.log('New user lead:', { name, email, date: new Date().toISOString() });
+                enterStudio(email);
+            } else {
+                alert('Passwords do not match or email is invalid');
+            }
+        }
+
+        function enterStudio(email) {
+            document.getElementById('loginOverlay').style.display = 'none';
+            document.getElementById('studioContainer').classList.add('active');
+            document.getElementById('userEmail').textContent = email;
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('loginOverlay').style.display = 'flex';
+            document.getElementById('studioContainer').classList.remove('active');
+        }
+
+        function selectStone(name, btn) {
+            config.stone = name;
+            document.querySelectorAll('[onclick^="selectStone"]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('stoneDisplay').textContent = name;
+        }
+
+        function selectFinish(name, btn) {
+            config.finish = name;
+            document.querySelectorAll('[onclick^="selectFinish"]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('finishDisplay').textContent = name;
+        }
+
+        function selectEdge(name, btn) {
+            config.edge = name;
+            document.querySelectorAll('[onclick^="selectEdge"]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('edgeDisplay').textContent = name;
+        }
+
+        function updateThickness(value) {
+            config.thickness = parseInt(value);
+            document.getElementById('thicknessValue').textContent = value + 'mm';
+            document.getElementById('thicknessDisplay').textContent = value + 'mm';
+        }
+
+        function selectColor(btn) {
+            document.querySelectorAll('.color-swatch').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function resetDesign() {
+            if (confirm('Reset your design to defaults?')) {
+                config = {
+                    stone: 'Black Granite',
+                    finish: 'Polished',
+                    edge: 'Straight',
+                    thickness: 25
+                };
+                document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.option-btn')[0].classList.add('active');
+                document.querySelectorAll('.option-btn')[4].classList.add('active');
+                document.querySelectorAll('.option-btn')[8].classList.add('active');
+                document.getElementById('thicknessValue').textContent = '25mm';
+                document.getElementById('thicknessDisplay').textContent = '25mm';
+                document.querySelector('input[type="range"]').value = 25;
+                updateSpecs();
+            }
+        }
+
+        function updateSpecs() {
+            document.getElementById('stoneDisplay').textContent = config.stone;
+            document.getElementById('finishDisplay').textContent = config.finish;
+            document.getElementById('edgeDisplay').textContent = config.edge;
+            document.getElementById('thicknessDisplay').textContent = config.thickness + 'mm';
+        }
+
+        function getQuote() {
+            const quoteData = {
+                user: currentUser,
+                configuration: config,
+                timestamp: new Date().toISOString()
+            };
+            console.log('Quote request:', quoteData);
+            alert(`✅ Quote Request Submitted!\n\nEmail: ${currentUser}\nStone: ${config.stone}\nFinish: ${config.finish}\nEdge: ${config.edge}\nThickness: ${config.thickness}mm\n\nA specialist will contact you within 24 hours!`);
+        }
+    </script>
+</body>
+</html>

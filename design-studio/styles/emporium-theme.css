@@ -1,0 +1,414 @@
+/**
+ * EMPORIUM Theme Stylesheet
+ * ==========================
+ * Brand-specific styling and customizations for EMPORIUM Granite Design Studio.
+ * Overrides and extends studio.css with EMPORIUM design language.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&display=swap');
+
+:root {
+  /* EMPORIUM Brand Colors */
+  --emporium-primary: #ffffff;
+  --emporium-gold: #d4af37;
+  --emporium-dark: #0a0a0a;
+  --emporium-accent: #c17a69;
+  --emporium-text: #ffffff;
+  --emporium-border: #333333;
+  --emporium-hover: #d4885a;
+  --emporium-background: #0a0a0a;
+
+  /* Font Stack */
+  --emporium-font-serif: 'Noto Serif', Georgia, serif;
+  --emporium-font-mono: 'Monaco', 'Menlo', monospace;
+
+  /* Shadows */
+  --emporium-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --emporium-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --emporium-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+
+  /* Spacing */
+  --emporium-spacing-xs: 4px;
+  --emporium-spacing-sm: 8px;
+  --emporium-spacing-md: 16px;
+  --emporium-spacing-lg: 24px;
+  --emporium-spacing-xl: 32px;
+}
+
+/* ============ EMPORIUM Header ============ */
+.emporium-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--emporium-spacing-lg);
+  background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+  border-bottom: 2px solid var(--emporium-gold);
+  position: relative;
+  z-index: 10;
+}
+
+.emporium-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--emporium-spacing-md);
+}
+
+.emporium-logo-text {
+  font-family: var(--emporium-font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--emporium-gold);
+  text-transform: uppercase;
+}
+
+.emporium-logo-subtitle {
+  font-size: 0.7rem;
+  color: #999999;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.emporium-nav-links {
+  display: flex;
+  gap: var(--emporium-spacing-lg);
+  align-items: center;
+}
+
+.emporium-nav-links a {
+  color: var(--emporium-text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 4px;
+}
+
+.emporium-nav-links a:hover {
+  color: var(--emporium-gold);
+  border-bottom-color: var(--emporium-gold);
+}
+
+.emporium-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--emporium-text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 8px 12px;
+  border: 1px solid var(--emporium-border);
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.emporium-back-button:hover {
+  border-color: var(--emporium-gold);
+  color: var(--emporium-gold);
+  background-color: rgba(212, 175, 55, 0.05);
+}
+
+/* ============ Section Headings ============ */
+.section-title {
+  font-family: var(--emporium-font-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--emporium-gold);
+  margin-bottom: var(--emporium-spacing-md);
+  text-transform: uppercase;
+  padding-bottom: var(--emporium-spacing-sm);
+  border-bottom: 1px solid var(--emporium-border);
+}
+
+/* ============ Material Cards - Premium Look ============ */
+.material-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: var(--emporium-shadow-sm);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+}
+
+.material-card:hover {
+  box-shadow: var(--emporium-shadow-lg);
+  transform: translateY(-4px);
+}
+
+.material-card.selected {
+  box-shadow: inset 0 0 0 2px var(--emporium-gold), var(--emporium-shadow-md);
+}
+
+.material-preview {
+  position: relative;
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.material-preview::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, 0.6) 100%);
+  z-index: 1;
+}
+
+.material-label {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: var(--emporium-spacing-sm) var(--emporium-spacing-md);
+  background: none;
+  color: var(--emporium-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* ============ Room Buttons - EMPORIUM Style ============ */
+.room-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  border: 2px solid var(--emporium-border);
+  color: var(--emporium-text);
+  font-family: var(--emporium-font-serif);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+}
+
+.room-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.room-btn:hover::before {
+  left: 100%;
+}
+
+.room-btn:hover {
+  border-color: var(--emporium-gold);
+  background: linear-gradient(135deg, #2a2a2a 0%, #3a3a3a 100%);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+}
+
+.room-btn.active {
+  background: linear-gradient(135deg, var(--emporium-accent) 0%, var(--emporium-hover) 100%);
+  border-color: var(--emporium-accent);
+  color: #ffffff;
+  box-shadow: var(--emporium-shadow-md);
+  transform: scale(1.02);
+}
+
+/* ============ Action Buttons ============ */
+.action-btn {
+  position: relative;
+  font-family: var(--emporium-font-serif);
+  overflow: hidden;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.action-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.action-btn:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* ============ Placement Items ============ */
+.placement-item {
+  background: linear-gradient(135deg, rgba(10, 10, 10, 0.5) 0%, rgba(0, 0, 0, 0.3) 100%);
+  border: 1px solid var(--emporium-border);
+  border-left: 3px solid var(--emporium-accent);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  padding: var(--emporium-spacing-md);
+}
+
+.placement-item:hover {
+  border-left-color: var(--emporium-gold);
+  box-shadow: var(--emporium-shadow-sm);
+}
+
+.placement-surface {
+  color: var(--emporium-gold);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+.placement-material {
+  color: #cccccc;
+  font-size: 0.9rem;
+}
+
+/* ============ Modal Styling ============ */
+.modal-content {
+  background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+  border: 2px solid var(--emporium-border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+  border-radius: 12px;
+}
+
+.modal-content h3 {
+  color: var(--emporium-gold);
+  font-family: var(--emporium-font-serif);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 1.1rem;
+  border-bottom: 2px solid var(--emporium-border);
+  padding-bottom: var(--emporium-spacing-md);
+}
+
+.property-group label {
+  color: var(--emporium-text);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.property-select {
+  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+  border: 1px solid var(--emporium-border);
+  color: var(--emporium-text);
+  padding: var(--emporium-spacing-sm);
+}
+
+.property-select:focus {
+  border-color: var(--emporium-gold);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
+}
+
+/* ============ Design Item Cards ============ */
+.design-item {
+  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+  border: 1px solid var(--emporium-border);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  padding: var(--emporium-spacing-md);
+}
+
+.design-item:hover {
+  border-color: var(--emporium-gold);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.1);
+}
+
+.design-item strong {
+  color: var(--emporium-text);
+  font-family: var(--emporium-font-serif);
+}
+
+/* ============ Lighting Controls ============ */
+#lighting-controls {
+  display: flex;
+  gap: var(--emporium-spacing-sm);
+  padding: var(--emporium-spacing-md);
+  background: rgba(10, 10, 10, 0.5);
+  border-radius: 6px;
+  border: 1px solid var(--emporium-border);
+}
+
+#lighting-controls button {
+  flex: 1;
+  padding: var(--emporium-spacing-md);
+  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+  border: 2px solid var(--emporium-border);
+  color: var(--emporium-text);
+  font-family: var(--emporium-font-serif);
+  font-weight: 600;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+}
+
+#lighting-controls button:hover {
+  border-color: var(--emporium-gold);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.1);
+}
+
+#lighting-controls button.active {
+  background: linear-gradient(135deg, var(--emporium-accent) 0%, var(--emporium-hover) 100%);
+  border-color: var(--emporium-accent);
+  color: #ffffff;
+  box-shadow: var(--emporium-shadow-md);
+}
+
+/* ============ Toast Notifications ============ */
+.toast-success {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: #000000;
+  font-weight: 600;
+  box-shadow: var(--emporium-shadow-lg);
+}
+
+/* ============ Accessibility ============ */
+button:focus-visible {
+  outline: 2px solid var(--emporium-gold);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--emporium-gold);
+  outline-offset: 2px;
+}
+
+/* ============ Print Styles ============ */
+@media print {
+  .emporium-header,
+  .studio-sidebar,
+  .studio-right-panel,
+  #design-controls {
+    display: none;
+  }
+
+  .studio-main {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* ============ Dark Mode (Already Applied) ============ */
+@media (prefers-color-scheme: dark) {
+  /* Already dark by default */
+}
+
+/* ============ Reduced Motion ============ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
